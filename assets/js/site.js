@@ -141,7 +141,7 @@
       'faq.q7': 'Do you issue invoices?', 'faq.a7': 'Yes. We work only with an issued invoice.',
       'quote.kicker': 'Quote', 'quote.h': 'Tell us about the space. We’ll come and see it.',
       'quote.free': 'The visit and the quote are free, with no obligation.',
-      'contact.mobile': 'Mobile and WhatsApp', 'contact.phone': 'Phone', 'contact.email': 'Email', 'contact.address': 'Address',
+      'contact.mobile': 'Mobile and WhatsApp', 'contact.email': 'Email', 'contact.address': 'Address',
       'quote.wa': 'Message us on WhatsApp',
       'form.errTitle': 'Please check the marked fields:', 'form.name': 'Full name', 'form.org': 'Company or building',
       'form.phone': 'Phone', 'form.email': 'Email', 'form.service': 'Service', 'form.other': 'Something else',
