@@ -1,5 +1,5 @@
 /* Alimi d.o.o. site behaviour
-   Scroll-scrubbed hero · HR/EN · reveals · ledger · glass moment · estimator · quote form */
+   Scroll-scrubbed hero · HR/EN · reveals · ledger · glass moment · quote and job forms */
 (() => {
   'use strict';
 
@@ -19,9 +19,8 @@
   const BASE = new URL('../../', (document.currentScript && document.currentScript.src) || location.href);
   const asset = p => new URL(p, BASE).href;
   const CONFIG = {
-    // Free Web3Forms access key tied to info@alimi.hr (web3forms.com). Empty = mailto fallback.
-    FORM_KEY: '',
-    EMAIL: 'info@alimi.hr',
+    // Web3Forms access key (web3forms.com). It is public by design: it can only send to the inbox it was made for.
+    FORM_KEY: 'd6fff6d4-ee6f-451e-8bea-9fc50a86d231',
     VIDEO_URL: asset('assets/video/hero-scrub.mp4'),
     VIDEO_BYTES: 5928083,
     POSTER_URL: asset('assets/img/hero-poster.jpg'),
@@ -32,26 +31,11 @@
     RESEND_WAIT_MS: 30000
   };
 
-  // PLACEHOLDER RATES: Alimi must confirm these before launch. EUR, excl. VAT.
-  const RATES = {
-    office:       { unit: 'm2',     perVisit: [0.09, 0.13], minVisit: [20, 28], recurring: true,  range: [30, 2000, 10, 200] },
-    building:     { unit: 'floors', perVisit: [7, 10],      minVisit: [25, 35], recurring: true,  range: [1, 15, 1, 5] },
-    glass:        { unit: 'glass',  oneOff: [2.0, 3.5],     minJob: [60, 90],   recurring: false, range: [5, 500, 5, 60] },
-    construction: { unit: 'm2',     oneOff: [2.5, 4.0],     minJob: [120, 160], recurring: false, range: [20, 1500, 10, 150] }
-  };
-  const VISITS = { daily: 21.7, x3: 13, weekly: 4.33, biweekly: 2.17 };
-
   /* ------------------------------------------------------------------ strings */
   const STR = {
     hr: {
       'meta.title': document.title,
       'meta.desc': $('meta[name="description"]').content,
-      'est.size.floors': 'Broj katova',
-      'est.size.glass': 'Površina stakla',
-      'est.perMonth': 'mjesečno, bez PDV-a',
-      'est.perJob': 'jednokratno, bez PDV-a',
-      'est.live': 'Okvirna procjena: od {lo} do {hi} eura, {per}.',
-      'est.line': 'Procjena s weba: {type}, {size}{freq}. Okvirno {lo} – {hi} €, {per}.',
       'glass.done': 'Čisto.',
       'floor.label': 'Kat',
       'floor.ground': 'Prizemlje',
@@ -62,25 +46,23 @@
       'form.errConsent': 'Označite kvačicu kako bismo vas mogli kontaktirati.',
       'form.sending': 'Šaljem…',
       'form.ok': 'Hvala. Upit je poslan, javit ćemo vam se.',
-      'form.okMail': 'Otvorio se vaš program za e-poštu s pripremljenom porukom. Pošaljite je i javit ćemo vam se.',
-      'form.bad': 'Upit nije poslan. Pokušajte ponovno ili nazovite 099 406 3752.',
-      'form.wait': 'Upit je upravo poslan. Pričekajte pola minute prije novog slanja.',
+      'form.bad': 'Slanje nije uspjelo. Pokušajte ponovno ili nazovite 099 406 3752.',
+      'form.wait': 'Poruka je upravo poslana. Pričekajte pola minute prije novog slanja.',
+      'jf.ok': 'Hvala na prijavi. Javit ćemo vam se.',
+      'jf.errEmail': 'Provjerite e-mail adresu ili ostavite polje prazno.',
+      'jf.errTime': 'Odaberite radno vrijeme.',
+      'jf.errExp': 'Odaberite koliko iskustva imate.',
       'form.subject': 'Upit s weba',
       'wa.quote': 'Pozdrav, zanima me ponuda za čišćenje.',
-      'wa.job': 'Pozdrav, zanima me posao u Alimiju.',
-      'unit.m2': '{n} m²',
-      'unit.floors.1': '{n} kat',
-      'unit.floors.few': '{n} kata',
-      'unit.floors.many': '{n} katova',
-      'est.once': 'jednokratno'
+      'wa.job': 'Pozdrav, zanima me posao u Alimiju.'
     },
     en: {
       'meta.title': 'Alimi | Office and building cleaning in Zagreb',
-      'meta.desc': 'Alimi d.o.o. cleans offices, residential buildings, glass and spaces after building work in Zagreb. By contract, at agreed times, fully insured. Since 1995.',
+      'meta.desc': 'Alimi d.o.o. cleans offices, shops and buildings across Zagreb, daily or weekly. Glass, deep cleaning and cleaning after building work. Free visit and quote, no obligation.',
       skip: 'Skip to content',
       brandLabel: 'Alimi d.o.o., back to top',
       navLabel: 'Main navigation',
-      'nav.services': 'Services', 'nav.process': 'How we work', 'nav.price': 'Pricing',
+      'nav.services': 'Services', 'nav.process': 'How we work',
       'nav.jobs': 'Jobs', 'nav.list': 'What we clean', 'nav.faq': 'Questions',
       langLabel: 'Hrvatska verzija stranice', langShort: 'HR', langLong: 'Hrvatska verzija',
       'cta.quote': 'Request a quote', 'cta.callPrefix': 'Call',
@@ -90,13 +72,13 @@
       'hero.b3': 'Everything as agreed. At the agreed time.',
       'hero.kicker': 'Zagreb · since 1995',
       'hero.h1': 'Clean spaces.',
-      'hero.sub': 'We clean offices and buildings across Zagreb. By contract, at agreed times, fully insured.',
+      'hero.sub': 'We clean offices and buildings across Zagreb, daily or weekly. The visit and the quote are free, with no obligation.',
       'hero.cue': 'Scroll down',
       factsLabel: 'About the company',
-      'facts.1': 'Founded', 'facts.2': 'Cleaning Zagreb', 'facts.3': 'Liability insurance', 'facts.4': 'Certified products',
+      'facts.1': 'Founded', 'facts.2': 'Cleaning Zagreb', 'facts.3': 'Liability insurance', 'facts.4': 'Approved products',
       'services.kicker': '01 · Services',
       'services.h': 'For offices, buildings and everything in between.',
-      'services.lede': 'We clean the spaces where people work and live. Every job starts with a visit on site and runs on the times written into the contract.',
+      'services.lede': 'We take care of cleaning from start to finish. How we organise it and how often we come follows your needs and your working day, with long-term cooperation if you want it.',
       freqLabel: 'Frequency',
       'freq.daily': 'Daily', 'freq.weekly': 'Weekly', 'freq.periodic': 'Periodic', 'freq.once': 'On request',
       'svc.1.h': 'Offices', 'svc.1.p': 'Offices, shops, practices. Desks and equipment, restrooms, kitchens, floors, bins, plants.',
@@ -107,9 +89,10 @@
       'svc.3.alt': 'A spotless glass shopfront on a Zagreb street',
       'svc.4.h': 'Post-construction cleaning', 'svc.4.p': 'After building work and renovations, so the space is ready to move in.',
       'svc.4.alt': 'An empty renovated space with a polished floor, ready to move in',
+      'svc.5.h': 'Deep and one-off cleaning', 'svc.5.p': 'Once, when you need it: a thorough clean of the whole space, or a visit outside the regular schedule.',
       'svc.cta': 'Request a quote',
       'ledger.kicker': '02 · What we clean', 'ledger.h': 'On the list. And done.',
-      'ledger.lede': 'Before the first visit we agree exactly what gets cleaned. The list goes into the contract.',
+      'ledger.lede': 'Before the first visit we agree exactly what gets cleaned. The list goes into the quote or contract.',
       tabsLabel: 'Type of space', 'ledger.tab1': 'Office', 'ledger.tab2': 'Building',
       'l.o1': 'Dusting office equipment and electronics', 'l.o2': 'Cleaning restrooms', 'l.o3': 'Washing windows',
       'l.o4': 'Emptying bins', 'l.o5': 'Watering plants', 'l.o6': 'Vacuuming carpets', 'l.o7': 'Wiping hard surfaces',
@@ -123,37 +106,41 @@
       'glass.alt': 'View through clean office glass over the rooftops of Zagreb',
       'glass.hold': 'Hold to clear', 'glass.help': 'Press and hold, or', 'glass.skip': 'show it now', 'glass.done': 'Clear.',
       'glass.p1': 'First we come and see the space.', 'glass.p2': 'Then a quote, in black and white.',
-      'glass.p3': 'Times written into the contract.',
+      'glass.p3': 'Times written into the quote or contract.',
       'process.kicker': '03 · How we work', 'process.h': 'Four steps to a clean space.',
       'process.lede': 'No guessing and no surprises. Everything we agree is on paper.',
       'step.1.h': 'Inquiry', 'step.1.p': 'Call, WhatsApp or use the form.',
-      'step.2.h': 'Visit', 'step.2.p': 'We come over and walk through the space with you.',
-      'step.3.h': 'Contract', 'step.3.p': 'Quote, task list and times, in black and white.',
-      'step.4.h': 'Cleaning', 'step.4.p': 'Regular, on the agreed days. Serviced equipment, certified products.',
-      'est.kicker': '04 · Pricing', 'est.h': 'A rough price in 10 seconds.',
-      'est.lede': 'We price per hour or per visit. It depends on the size of the space and how often we clean.',
-      'est.type': 'Type of space', 'est.t.office': 'Office', 'est.t.building': 'Building', 'est.t.glass': 'Glass',
-      'est.t.construction': 'After works', 'est.size.m2': 'Floor area', 'est.size.floors': 'Number of floors',
-      'est.size.glass': 'Glass area', 'est.freq': 'How often', 'est.f.daily': 'Every workday', 'est.f.x3': '3× a week',
-      'est.f.weekly': 'Weekly', 'est.f.biweekly': 'Every 2 weeks', 'est.result': 'Roughly',
-      'est.perMonth': 'per month, excl. VAT', 'est.perJob': 'one-off, excl. VAT',
-      'est.note': 'Indicative only. The exact price follows a site visit.', 'est.send': 'Send with my request',
-      'est.live': 'Rough estimate: {lo} to {hi} euros, {per}.',
-      'est.line': 'Estimate from the website: {type}, {size}{freq}. Roughly {lo} – {hi} €, {per}.',
-      'jobs.kicker': '05 · We’re hiring', 'jobs.h': 'Join our team.',
-      'jobs.p': 'We’re looking for people to join our cleaning team in Zagreb. Accommodation is not provided.',
+      'step.2.h': 'Visit', 'step.2.p': 'We come over and walk through the space with you. Free, with no obligation.',
+      'step.3.h': 'Quote or contract', 'step.3.p': 'Price, task list and times, in black and white.',
+      'step.4.h': 'Cleaning', 'step.4.p': 'On the agreed days, with our own equipment and approved products.',
+      'jobs.kicker': '04 · We’re hiring', 'jobs.h': 'Join our team.',
+      'jobs.p': 'We’re looking for motivated, reliable people to clean in Zagreb. This position is open now:',
       'jobs.cta': 'Message us on WhatsApp',
-      'faq.kicker': '06 · Questions', 'faq.h': 'What people ask us most.',
+      'job.tag': 'Start: immediately', 'job.h': 'Office cleaner (all genders)',
+      'job.where': 'Location', 'job.whereV': 'Zagreb, Gajnice', 'job.time': 'Hours', 'job.timeV': 'Full-time, afternoon shift',
+      'job.week': 'Monday to Friday', 'job.sat': 'Saturday', 'job.offer': 'We offer',
+      'job.o1': 'Regular, reliable pay', 'job.o2': 'Paid travel to work', 'job.o3': 'An orderly workplace',
+      'job.o4': 'Fair and professional treatment of employees',
+      'job.note': 'Accommodation is not provided. You can also apply if this position doesn’t suit you: we’ll get in touch when another one opens.',
+      'jf.h': 'Apply for a job', 'jf.phone': 'Phone number', 'jf.email': 'Email (if you have one)',
+      'jf.time': 'Which hours are you looking for?', 'jf.full': 'Full-time', 'jf.part': 'Part-time', 'jf.any': 'Either',
+      'jf.exp': 'Cleaning experience so far', 'jf.pick': 'Choose', 'jf.exp0': 'No experience', 'jf.exp1': 'Up to a year',
+      'jf.exp2': '1 to 3 years', 'jf.exp3': 'More than 3 years', 'jf.msg': 'Where have you worked, and when can you start?',
+      'jf.consent': 'I agree that Alimi may contact me about work.', 'jf.send': 'Send application',
+      'jf.ok': 'Thank you for applying. We’ll get back to you.', 'jf.errEmail': 'Check the email address or leave the field empty.',
+      'jf.errTime': 'Please choose your hours.', 'jf.errExp': 'Please choose your experience.',
+      'faq.kicker': '05 · Questions', 'faq.h': 'What people ask us most.',
       'faq.q1': 'How is the price set?',
-      'faq.a1': 'Per hour or per visit, depending on the size of the space and how often we clean. We send the quote after seeing the space.',
+      'faq.a1': 'Per hour or per visit, depending on the size of the space and how often we clean. The visit and the quote are free, with no obligation.',
       'faq.q2': 'Are you insured?', 'faq.a2': 'Yes. We carry liability insurance for the work we do.',
-      'faq.q3': 'What products do you use?', 'faq.a3': 'Cleaning products with the required certificates. Our equipment is serviced regularly.',
-      'faq.q4': 'When do you come?', 'faq.a4': 'At the times we agree with you. They go into the contract or order.',
+      'faq.q3': 'What products do you use?', 'faq.a3': 'We bring all the equipment and professional, proven cleaning products that hold every required approval.',
+      'faq.q4': 'When do you come?', 'faq.a4': 'At the times we agree with you. They go into the quote or contract.',
       'faq.q5': 'Do you work for residential buildings?',
       'faq.a5': 'Yes. Stairwells, hallways, handrails, lift, shared rooms and glass. We arrange it with the residents’ representative or the building manager.',
-      'faq.q6': 'Can you do a one-off clean?', 'faq.a6': 'Yes. We do one-off cleans on request, including final cleaning after building work.',
-      'faq.q7': 'Do you issue invoices?', 'faq.a7': 'Yes, we issue an invoice for every job.',
+      'faq.q6': 'Can you do a one-off clean?', 'faq.a6': 'Yes. We do deep cleaning, one-off cleans and cleaning after building work and renovations.',
+      'faq.q7': 'Do you issue invoices?', 'faq.a7': 'Yes. We work only with an issued invoice.',
       'quote.kicker': 'Quote', 'quote.h': 'Tell us about the space. We’ll come and see it.',
+      'quote.free': 'The visit and the quote are free, with no obligation.',
       'contact.mobile': 'Mobile and WhatsApp', 'contact.phone': 'Phone', 'contact.email': 'Email', 'contact.address': 'Address',
       'quote.wa': 'Message us on WhatsApp',
       'form.errTitle': 'Please check the marked fields:', 'form.name': 'Full name', 'form.org': 'Company or building',
@@ -165,15 +152,13 @@
       'form.errEmail': 'Please enter a valid email address, for example name@company.hr.',
       'form.errConsent': 'Please tick the box so we can contact you.',
       'form.sending': 'Sending…', 'form.ok': 'Thank you. Your request is sent, we’ll get back to you.',
-      'form.okMail': 'Your email app has opened with the message ready. Send it and we’ll get back to you.',
       'form.bad': 'The request didn’t go through. Please try again, or call 099 406 3752.',
       'form.wait': 'Your request was just sent. Please wait half a minute before sending another.',
       'form.subject': 'Website request',
-      'footer.tag': 'Clean spaces.', 'footer.privacy': 'Privacy notice', 'footer.site': 'Site', 'footer.follow': 'Follow us', 'footer.top': 'Back to top',
+      'footer.tag': 'Clean space. Better feeling.', 'footer.privacy': 'Privacy notice', 'footer.site': 'Site', 'footer.follow': 'Follow us', 'footer.top': 'Back to top',
       footerNav: 'Footer', barLabel: 'Quick contact', 'bar.call': 'Call', 'bar.quote': 'Quote',
       'floor.label': 'Floor', 'floor.ground': 'Ground', 'floor.groundShort': 'G',
-      'wa.quote': 'Hello, I’d like a quote for cleaning.', 'wa.job': 'Hello, I’m interested in a job at Alimi.',
-      'unit.m2': '{n} m²', 'unit.floors.1': '{n} floor', 'unit.floors.few': '{n} floors', 'unit.floors.many': '{n} floors', 'est.once': 'one-off'
+      'wa.quote': 'Hello, I’d like a quote for cleaning.', 'wa.job': 'Hello, I’m interested in a job at Alimi.'
     }
   };
   // Each language has its own page (/ and /en/). On the Croatian page the HTML is the single source for HR text.
@@ -255,8 +240,6 @@
     if (glassDone) $('.hold-label').textContent = t('glass.done');
     lastFloor = '';
     updateFloor(shown, true);
-    est.refresh(true);
-    form.relabel();
   }
 
   /* ------------------------------------------------------------------ hero: scroll-scrubbed descent */
@@ -513,7 +496,7 @@
       });
     }
   }, { rootMargin: '-45% 0px -50% 0px' });
-  ['top', 'usluge', 'popis', 'staklo', 'proces', 'cijena', 'posao', 'pitanja', 'ponuda']
+  ['top', 'usluge', 'popis', 'staklo', 'proces', 'posao', 'pitanja', 'ponuda']
     .forEach(id => navIO.observe(document.getElementById(id)));
 
   const menu = $('#menu');
@@ -676,143 +659,38 @@
     else { unpinFinalStates(); applyHeroMode(); }
   });
 
-  /* ------------------------------------------------------------------ estimator */
-  const est = (() => {
-    const formEl = $('#est');
-    const range = $('#est-size');
-    const out = $('#est-size-out');
-    const sizeLabel = $('#est-size-label');
-    const freqWrap = $('#est-freq-wrap');
-    const lowEl = $('#est-low'), highEl = $('#est-high'), perEl = $('#est-per'), live = $('#est-live');
-    const memory = {};
-    let shownLo = 0, shownHi = 0, tw = null, liveTimer = null, type = 'office', result = null;
-
-    const val = name => (formEl.querySelector('input[name="' + name + '"]:checked') || {}).value;
-    const round = n => { const r = n < 200 ? 5 : 10; return Math.round(n / r) * r; };
-    const fmt = n => n.toLocaleString(lang === 'hr' ? 'hr-HR' : 'en-GB');
-    function unitText(unit, n) {
-      if (unit === 'floors') {
-        if (lang === 'en') return t(n === 1 ? 'unit.floors.1' : 'unit.floors.many', { n });
-        const m10 = n % 10, m100 = n % 100;
-        const key = m10 === 1 && m100 !== 11 ? 'unit.floors.1' : (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) ? 'unit.floors.few' : 'unit.floors.many';
-        return t(key, { n });
-      }
-      return t('unit.m2', { n: fmt(n) });
-    }
-    const FREQ_DEFAULT = { office: 'daily', building: 'weekly' };
-    const seen = { office: true };
-    function setType(next) {
-      memory[type] = +range.value;
-      type = next;
-      if (!seen[type] && FREQ_DEFAULT[type]) {
-        const radio = formEl.querySelector('input[name="freq"][value="' + FREQ_DEFAULT[type] + '"]');
-        if (radio) radio.checked = true;
-      }
-      seen[type] = true;
-      const R = RATES[type];
-      const [min, max, step, def] = R.range;
-      range.min = min; range.max = max; range.step = step;
-      range.value = memory[type] ?? def;
-      freqWrap.disabled = !R.recurring;
-      refresh();
-    }
-    function compute() {
-      const R = RATES[type];
-      const size = +range.value;
-      let lo, hi;
-      if (R.recurring) {
-        const v = VISITS[val('freq')];
-        lo = Math.max(R.minVisit[0], size * R.perVisit[0]) * v;
-        hi = Math.max(R.minVisit[1], size * R.perVisit[1]) * v;
-      } else {
-        lo = Math.max(R.minJob[0], size * R.oneOff[0]);
-        hi = Math.max(R.minJob[1], size * R.oneOff[1]);
-      }
-      return { lo: round(lo), hi: round(hi), per: t(R.recurring ? 'est.perMonth' : 'est.perJob'), size, R };
-    }
-    function paint(lo, hi) { lowEl.textContent = fmt(lo); highEl.textContent = fmt(hi); }
-    function refresh(instant) {
-      const R = RATES[type];
-      sizeLabel.textContent = t(R.unit === 'floors' ? 'est.size.floors' : R.unit === 'glass' ? 'est.size.glass' : 'est.size.m2');
-      out.textContent = unitText(R.unit, +range.value);
-      range.setAttribute('aria-valuetext', out.textContent);
-      result = compute();
-      perEl.textContent = result.per;
-      if (tw) cancelAnimationFrame(tw);
-      if (instant || reduced()) { shownLo = result.lo; shownHi = result.hi; paint(shownLo, shownHi); }
-      else {
-        const fromLo = shownLo, fromHi = shownHi, t0 = performance.now();
-        const step = now => {
-          const k = easeOut(clamp((now - t0) / 420, 0, 1));
-          const lo = round(fromLo + (result.lo - fromLo) * k), hi = round(fromHi + (result.hi - fromHi) * k);
-          if (lo !== +lowEl.dataset.v || hi !== +highEl.dataset.v) { paint(lo, hi); lowEl.dataset.v = lo; highEl.dataset.v = hi; }
-          if (k < 1) tw = requestAnimationFrame(step); else { shownLo = result.lo; shownHi = result.hi; tw = null; }
-        };
-        tw = requestAnimationFrame(step);
-      }
-      clearTimeout(liveTimer);
-      liveTimer = setTimeout(() => { live.textContent = t('est.live', { lo: fmt(result.lo), hi: fmt(result.hi), per: result.per }); }, 700);
-    }
-    formEl.addEventListener('change', e => {
-      if (e.target.name === 'type') setType(e.target.value);
-      else refresh();
-    });
-    range.addEventListener('input', () => refresh());
-    formEl.addEventListener('submit', e => e.preventDefault());
-
-    function summaryLine() {
-      const R = RATES[type];
-      const typeLabel = $('#est-type input:checked + span').textContent;
-      const freqLabel = R.recurring ? ', ' + $('#est-freq input:checked + span').textContent.toLowerCase() : '';
-      return t('est.line', { type: typeLabel, size: unitText(R.unit, +range.value), freq: freqLabel, lo: fmt(result.lo), hi: fmt(result.hi), per: result.per });
-    }
-    $('#est-send').addEventListener('click', () => form.prefill(type, summaryLine()));
-
-    shownLo = 0; shownHi = 0;
-    return { refresh: instant => refresh(instant) };
-  })();
-
-  /* ------------------------------------------------------------------ quote form */
-  const form = (() => {
-    const f = $('#quote-form');
+  /* ------------------------------------------------------------------ forms (quote request, job application) */
+  // One handler for both forms: checks the fields, cleans the values, sends through Web3Forms.
+  function wireForm({ el: f, fields, okKey, sendKey, compose }) {
     let lastSentAt = 0;
-    const summary = $('#err-summary');
-    const list = $('#err-list');
-    const status = $('#form-status');
-    const submit = $('#f-submit');
-    const fields = {
-      name:    { el: $('#f-name'),    ok: v => v.trim().length >= 2 },
-      phone:   { el: $('#f-phone'),   ok: v => (v.match(/\d/g) || []).length >= 6 },
-      email:   { el: $('#f-email'),   ok: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) },
-      consent: { el: $('#f-consent'), ok: (v, el) => el.checked }
-    };
+    const summary = $('.err-summary', f);
+    const list = $('ul', summary);
+    const status = $('.form-status', f);
+    const submit = $('.f-submit', f);
     const errOf = el => document.getElementById(el.id + '-err');
+    const group = el => el.type === 'radio' ? $$('input[name="' + el.name + '"]', f) : [el];
     function check(key, show) {
       const F = fields[key];
       const good = F.ok(F.el.value, F.el);
       const box = F.el.closest('.field');
       if (show || box.classList.contains('invalid')) {
         box.classList.toggle('invalid', !good);
-        F.el.setAttribute('aria-invalid', String(!good));
+        group(F.el).forEach(n => n.setAttribute('aria-invalid', String(!good)));
         errOf(F.el).textContent = good ? '' : t(errOf(F.el).dataset.msg);
       }
       return good;
     }
     Object.keys(fields).forEach(key => {
       const el = fields[key].el;
-      el.addEventListener('blur', () => { if (el.value || el.type === 'checkbox') check(key, !!el.value || el.type === 'checkbox'); });
-      el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => check(key, false));
+      const toggles = el.type === 'checkbox' || el.type === 'radio' || el.tagName === 'SELECT';
+      group(el).forEach(n => {
+        if (el.type !== 'radio') n.addEventListener('blur', () => { if (el.value || el.type === 'checkbox') check(key, true); });
+        n.addEventListener(toggles ? 'change' : 'input', () => check(key, false));
+      });
     });
 
-    function relabel() {
-      Object.keys(fields).forEach(key => {
-        const el = fields[key].el;
-        if (el.closest('.field').classList.contains('invalid')) errOf(el).textContent = t(errOf(el).dataset.msg);
-      });
-      if (!summary.hidden) buildSummary();
-    }
     function buildSummary() {
-      list.innerHTML = '';
+      list.textContent = '';
       Object.keys(fields).forEach(key => {
         const el = fields[key].el;
         if (!el.closest('.field').classList.contains('invalid')) return;
@@ -824,7 +702,6 @@
         li.append(a); list.append(li);
       });
     }
-
     function setStatus(kind, msg) {
       status.className = 'form-status' + (kind ? ' ' + kind : '');
       status.textContent = msg || '';
@@ -832,6 +709,7 @@
 
     f.addEventListener('submit', async e => {
       e.preventDefault();
+      if (submit.classList.contains('loading')) return;
       setStatus('', '');
       const bad = Object.keys(fields).filter(key => !check(key, true));
       if (bad.length) {
@@ -841,7 +719,7 @@
         return;
       }
       summary.hidden = true;
-      // One request per 30 seconds from this page, so a stuck button or a script can't flood the inbox.
+      // One message per 30 seconds from each form, so a stuck button or a script can't flood the inbox.
       const now = Date.now();
       if (now - lastSentAt < CONFIG.RESEND_WAIT_MS) { setStatus('bad', t('form.wait')); return; }
       // Clean every value: drop control characters, trim, and cap the length the field allows.
@@ -851,26 +729,9 @@
         const max = el && el.maxLength > 0 ? el.maxLength : 200;
         data[k] = String(v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, max);
       });
-      if (data.botcheck) { setStatus('ok', t('form.ok')); f.reset(); return; }
+      if (data.botcheck) { setStatus('ok', t(okKey)); f.reset(); return; }
       lastSentAt = now;
-      const serviceText = $('#f-service').selectedOptions[0].textContent;
-      const subject = t('form.subject') + ': ' + serviceText + ' | ' + data.name;
-
-      if (!CONFIG.FORM_KEY) {
-        const lines = [
-          t('form.name') + ': ' + data.name,
-          t('form.org') + ': ' + (data.organization || '-'),
-          t('form.phone') + ': ' + data.phone,
-          t('form.email') + ': ' + data.email,
-          t('form.service') + ': ' + serviceText,
-          t('form.address') + ': ' + (data.address || '-'),
-          '',
-          data.message || ''
-        ];
-        location.href = 'mailto:' + CONFIG.EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-        setStatus('ok', t('form.okMail'));
-        return;
-      }
+      const { subject, body } = compose(data);
 
       submit.classList.add('loading');
       submit.setAttribute('aria-busy', 'true');
@@ -881,16 +742,12 @@
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({
-            access_key: CONFIG.FORM_KEY, subject, from_name: 'alimi.hr',
-            name: data.name, email: data.email, phone: data.phone, organization: data.organization,
-            service: serviceText, address: data.address, message: data.message, language: lang
-          }),
+          body: JSON.stringify({ access_key: CONFIG.FORM_KEY, subject, from_name: 'alimi.hr', ...body, language: lang }),
           signal: ctrl.signal
         });
         const json = await res.json().catch(() => ({}));
-        if (!res.ok || json.success === false) throw new Error('send failed');
-        setStatus('ok', t('form.ok'));
+        if (!res.ok || json.success !== true) throw new Error('send failed');
+        setStatus('ok', t(okKey));
         f.reset();
       } catch (err) {
         lastSentAt = 0;
@@ -899,29 +756,57 @@
         clearTimeout(timer);
         submit.classList.remove('loading');
         submit.removeAttribute('aria-busy');
-        $('.btn-label', submit).textContent = t('form.send');
+        $('.btn-label', submit).textContent = t(sendKey);
       }
     });
+  }
+  const isName = v => v.trim().length >= 2;
+  const isPhone = v => (v.match(/\d/g) || []).length >= 6;
+  const isEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  const picked = sel => sel.selectedOptions[0].textContent;
 
-    function prefill(service, line) {
-      const sel = $('#f-service');
-      if (service && sel.querySelector('option[value="' + service + '"]')) sel.value = service;
-      if (line) {
-        const msg = $('#f-msg');
-        const prev = msg.dataset.estLine;
-        if (!msg.value.trim() || (prev && msg.value.startsWith(prev))) {
-          msg.value = line + (prev ? msg.value.slice(prev.length) : '');
-        } else if (!msg.value.includes(line)) {
-          msg.value = line + '\n\n' + msg.value;
-        }
-        msg.dataset.estLine = line;
-      }
-      setTimeout(() => $('#f-name').focus({ preventScroll: true }), reduced() ? 0 : 700);
+  wireForm({
+    el: $('#quote-form'), okKey: 'form.ok', sendKey: 'form.send',
+    fields: {
+      name:    { el: $('#f-name'),    ok: isName },
+      phone:   { el: $('#f-phone'),   ok: isPhone },
+      email:   { el: $('#f-email'),   ok: isEmail },
+      consent: { el: $('#f-consent'), ok: (v, el) => el.checked }
+    },
+    compose: d => {
+      const service = picked($('#f-service'));
+      return {
+        subject: t('form.subject') + ': ' + service + ' | ' + d.name,
+        body: { name: d.name, email: d.email, phone: d.phone, organization: d.organization, service, address: d.address, message: d.message }
+      };
     }
-    $$('[data-service]').forEach(a => a.addEventListener('click', () => prefill(a.dataset.service)));
+  });
 
-    return { relabel, prefill };
-  })();
+  // Job applications arrive with Croatian labels in both languages, because the office reads them.
+  const WORKTIME = { full: 'puno radno vrijeme', part: 'nepuno radno vrijeme', any: 'svejedno' };
+  const EXPERIENCE = { none: 'nema iskustva', lt1: 'do godinu dana', '1-3': 'od 1 do 3 godine', gt3: 'više od 3 godine' };
+  wireForm({
+    el: $('#job-form'), okKey: 'jf.ok', sendKey: 'jf.send',
+    fields: {
+      name:       { el: $('#j-name'),    ok: isName },
+      phone:      { el: $('#j-phone'),   ok: isPhone },
+      email:      { el: $('#j-email'),   ok: v => !v.trim() || isEmail(v) },
+      worktime:   { el: $('#j-time'),    ok: () => !!$('#job-form input[name="worktime"]:checked') },
+      experience: { el: $('#j-exp'),     ok: v => v !== '' },
+      consent:    { el: $('#j-consent'), ok: (v, el) => el.checked }
+    },
+    compose: d => {
+      const body = { 'Ime i prezime': d.name, Telefon: d.phone, 'Radno vrijeme': WORKTIME[d.worktime], Iskustvo: EXPERIENCE[d.experience], Poruka: d.message || '-' };
+      if (d.email) body.email = d.email;
+      return { subject: 'Prijava za posao: ' + d.name + ', ' + WORKTIME[d.worktime], body };
+    }
+  });
+
+  // "Request a quote" on a service card picks that service in the form.
+  $$('[data-service]').forEach(a => a.addEventListener('click', () => {
+    $('#f-service').value = a.dataset.service;
+    setTimeout(() => $('#f-name').focus({ preventScroll: true }), reduced() ? 0 : 700);
+  }));
 
   /* ------------------------------------------------------------------ boot */
   applyLang();
