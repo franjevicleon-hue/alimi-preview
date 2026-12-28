@@ -21,13 +21,13 @@
   const CONFIG = {
     // Web3Forms access key (web3forms.com). It is public by design: it can only send to the inbox it was made for.
     FORM_KEY: 'd6fff6d4-ee6f-451e-8bea-9fc50a86d231',
-    VIDEO_URL: asset('assets/video/hero-scrub.mp4'),
-    VIDEO_BYTES: 5928083,
-    POSTER_URL: asset('assets/img/hero-poster.jpg'),
+    VIDEO_URL: asset('assets/video/stubiste.mp4'),
+    VIDEO_BYTES: 3601251,
+    POSTER_URL: asset('assets/img/stubiste-poster.jpg'),
     // phones: a portrait cut of the same shot, about a third of the size
-    VIDEO_M_URL: asset('assets/video/hero-scrub-m.mp4'),
-    VIDEO_M_BYTES: 1924347,
-    POSTER_M_URL: asset('assets/img/hero-poster-m.jpg'),
+    VIDEO_M_URL: asset('assets/video/stubiste-m.mp4'),
+    VIDEO_M_BYTES: 1618586,
+    POSTER_M_URL: asset('assets/img/stubiste-poster-m.jpg'),
     RESEND_WAIT_MS: 30000
   };
 
@@ -82,15 +82,23 @@
       freqLabel: 'Frequency',
       'freq.daily': 'Daily', 'freq.weekly': 'Weekly', 'freq.periodic': 'Periodic', 'freq.once': 'On request',
       'svc.1.h': 'Offices', 'svc.1.p': 'Offices, shops, practices. Desks and equipment, restrooms, kitchens, floors, bins, plants.',
-      'svc.1.alt': 'A tidy office in morning light, oak desks and navy chairs',
+      'svc.1.alt': 'An office with a glass wall, a polished floor and plants',
       'svc.2.h': 'Stairwells and shared areas', 'svc.2.p': 'Entrances and hallways, handrails, lift, shared rooms, entrance glass.',
-      'svc.2.alt': 'A freshly washed stairwell in an old Zagreb building with an iron railing',
+      'svc.2.alt': 'A stairwell in an old building with a wooden handrail and tall windows',
       'svc.3.h': 'Glass and shopfronts', 'svc.3.p': 'Windows, glass walls and shop windows. No streaks, no smears.',
-      'svc.3.alt': 'A spotless glass shopfront on a Zagreb street',
+      'svc.3.alt': 'A tall glass wall looking out on greenery',
       'svc.4.h': 'Post-construction cleaning', 'svc.4.p': 'After building work and renovations, so the space is ready to move in.',
-      'svc.4.alt': 'An empty renovated space with a polished floor, ready to move in',
+      'svc.4.alt': 'An empty white commercial space with a polished floor, ready to move in',
       'svc.5.h': 'Deep and one-off cleaning', 'svc.5.p': 'Once, when you need it: a thorough clean of the whole space, or a visit outside the regular schedule.',
+      'svc.5.alt': 'Hands in blue gloves wiping a desk with a cloth and a spray cleaner',
       'svc.cta': 'Request a quote',
+      'spaces.kicker': 'Who we work for', 'spaces.h': 'Spaces where people work and welcome guests.', 'spaces.note': 'Photos on this site are illustrative.',
+      'sp.1.h': 'Offices', 'sp.1.p': 'Desks, floors, bins and plants.', 'sp.1.alt': 'A bright office with a large table, black chairs and plants',
+      'sp.2.h': 'Shops', 'sp.2.p': 'The sales floor and the shop window.', 'sp.2.alt': 'A clothing shop with rails and a wooden floor',
+      'sp.3.h': 'Practices', 'sp.3.p': 'Floors, restrooms and surfaces.', 'sp.3.alt': 'A dental practice with an orange chair',
+      'sp.4.h': 'Entrances and hallways', 'sp.4.p': 'The first thing your guests and residents see.', 'sp.4.alt': 'A spacious office building entrance with white seating and plants',
+      'sp.5.h': 'Office kitchens', 'sp.5.p': 'Worktops, sink and floor.', 'sp.5.alt': 'An office kitchen with dark cabinets',
+      'sp.6.h': 'Meeting rooms', 'sp.6.p': 'Table, chairs and glass.', 'sp.6.alt': 'A meeting room with brown chairs around a round table',
       'ledger.kicker': '02 · What we clean', 'ledger.h': 'On the list. And done.',
       'ledger.lede': 'Before the first visit we agree exactly what gets cleaned. The list goes into the quote or contract.',
       tabsLabel: 'Type of space', 'ledger.tab1': 'Office', 'ledger.tab2': 'Building',
@@ -103,7 +111,7 @@
       'ledger.foot': 'We adapt the list to your space.',
       'glass.kicker': 'Clear terms', 'glass.h': 'Clean accounts, long friendship.',
       'glass.sub': 'An old Croatian saying. We take it literally.',
-      'glass.alt': 'View through clean office glass over the rooftops of Zagreb',
+      'glass.alt': 'View over the rooftops of Zagreb and the cathedral towers',
       'glass.hold': 'Hold to clear', 'glass.help': 'Press and hold, or', 'glass.skip': 'show it now', 'glass.done': 'Clear.',
       'glass.p1': 'First we come and see the space.', 'glass.p2': 'Then a quote, in black and white.',
       'glass.p3': 'Times written into the quote or contract.',
@@ -139,6 +147,8 @@
       'faq.a5': 'Yes. Stairwells, hallways, handrails, lift, shared rooms and glass. We arrange it with the residents’ representative or the building manager.',
       'faq.q6': 'Can you do a one-off clean?', 'faq.a6': 'Yes. We do deep cleaning, one-off cleans and cleaning after building work and renovations.',
       'faq.q7': 'Do you issue invoices?', 'faq.a7': 'Yes. We work only with an issued invoice.',
+      'faq.q8': 'Do you clean homes?', 'faq.a8': 'No. We clean business premises, and the stairwells and shared areas of buildings.',
+      'faq.q9': 'What should I send to get a quote?', 'faq.a9': 'The type of space, the address or neighbourhood, the approximate size and how often you want cleaning. If you’re not sure about something, just call: we’ll come and see the space.',
       'quote.kicker': 'Quote', 'quote.h': 'Tell us about the space. We’ll come and see it.',
       'quote.free': 'The visit and the quote are free, with no obligation.',
       'contact.mobile': 'Mobile and WhatsApp', 'contact.email': 'Email', 'contact.address': 'Address',
@@ -146,7 +156,8 @@
       'form.errTitle': 'Please check the marked fields:', 'form.name': 'Full name', 'form.org': 'Company or building',
       'form.phone': 'Phone', 'form.email': 'Email', 'form.service': 'Service', 'form.other': 'Something else',
       'form.address': 'Address or neighbourhood', 'form.msg': 'Message',
-      'form.msgPh': 'E.g. a 250 m² office, cleaned three times a week after 5 pm.',
+      'form.msgPh': 'E.g. three times a week after 5 pm, two floors and a kitchen.',
+      'form.area': 'Size in m² (roughly)', 'form.freq': 'How often?', 'form.freq0': 'Not sure, please suggest', 'form.freq1': 'One-off',
       'form.consent': 'I agree that Alimi may contact me about this request.', 'form.privacy': 'How we handle your data', 'form.send': 'Send request',
       'form.errName': 'Please enter your name.', 'form.errPhone': 'Please enter a phone number we can call.',
       'form.errEmail': 'Please enter a valid email address, for example name@company.hr.',
@@ -242,7 +253,7 @@
     updateFloor(shown, true);
   }
 
-  /* ------------------------------------------------------------------ hero: scroll-scrubbed descent */
+  /* ------------------------------------------------------------------ hero: scroll-scrubbed climb */
   // Who gets the composed still instead of the moving hero: phones held sideways (no room) and reduced motion.
   const GATES = [
     '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
@@ -304,9 +315,9 @@
     const now = performance.now();
     if (!force && now - lastFloorAt < 100) return;
     lastFloorAt = now;
-    const floors = ['4', '3', '2', '1', 'P'];
+    const floors = ['P', '1', '2', '3', '4'];
     const idx = Math.min(floors.length - 1, Math.floor(p * floors.length * 0.999 + 0.0001));
-    const ground = idx === floors.length - 1;
+    const ground = idx === 0;
     const label = ground ? t('floor.ground') : t('floor.label');
     const num = ground ? t('floor.groundShort') : floors[idx];
     const key = label + num;
@@ -775,9 +786,10 @@
     },
     compose: d => {
       const service = picked($('#f-service'));
+      const frequency = picked($('#f-freq'));
       return {
         subject: t('form.subject') + ': ' + service + ' | ' + d.name,
-        body: { name: d.name, email: d.email, phone: d.phone, organization: d.organization, service, address: d.address, message: d.message }
+        body: { name: d.name, email: d.email, phone: d.phone, organization: d.organization, service, area: d.area ? d.area.replace(/\s*m[²2]$/i, '') + ' m²' : '', frequency, address: d.address, message: d.message }
       };
     }
   });
