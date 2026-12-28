@@ -1,5 +1,5 @@
 /* Alimi d.o.o. site behaviour
-   Scroll-scrubbed hero · HR/EN · reveals · ledger · glass moment · quote and job forms */
+   HR/EN · reveals · ledger · glass moment · quote and job forms */
 (() => {
   'use strict';
 
@@ -7,8 +7,6 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const root = document.documentElement;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-  const smoothstep = (p, e0, e1) => { const t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
-  const easeOut = t => 1 - Math.pow(1 - t, 3);
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   // Owner preview: ?motion=on shows the motion even when the device asks for reduced motion (set in the page head).
   const FORCE_MOTION = root.classList.contains('motion-preview');
@@ -21,13 +19,6 @@
   const CONFIG = {
     // Web3Forms access key (web3forms.com). It is public by design: it can only send to the inbox it was made for.
     FORM_KEY: 'd6fff6d4-ee6f-451e-8bea-9fc50a86d231',
-    VIDEO_URL: asset('assets/video/stubiste.mp4'),
-    VIDEO_BYTES: 3601251,
-    POSTER_URL: asset('assets/img/stubiste-poster.jpg'),
-    // phones: a portrait cut of the same shot, about a third of the size
-    VIDEO_M_URL: asset('assets/video/stubiste-m.mp4'),
-    VIDEO_M_BYTES: 1618586,
-    POSTER_M_URL: asset('assets/img/stubiste-poster-m.jpg'),
     RESEND_WAIT_MS: 30000
   };
 
@@ -37,9 +28,6 @@
       'meta.title': document.title,
       'meta.desc': $('meta[name="description"]').content,
       'glass.done': 'Čisto.',
-      'floor.label': 'Kat',
-      'floor.ground': 'Prizemlje',
-      'floor.groundShort': 'P',
       'form.errName': 'Upišite ime i prezime.',
       'form.errPhone': 'Upišite broj telefona na koji vas možemo nazvati.',
       'form.errEmail': 'Upišite ispravnu e-mail adresu, npr. ime@tvrtka.hr.',
@@ -67,13 +55,11 @@
       langLabel: 'Hrvatska verzija stranice', langShort: 'HR', langLong: 'Hrvatska verzija',
       'cta.quote': 'Request a quote', 'cta.callPrefix': 'Call',
       menuOpen: 'Open menu', menuLabel: 'Menu', menuClose: 'Close menu',
-      'hero.b1': 'Morning. The building is still empty.',
-      'hero.b2': 'Desks, glass, kitchen, restrooms.',
-      'hero.b3': 'Everything as agreed. At the agreed time.',
       'hero.kicker': 'Zagreb · company since 1995',
       'hero.h1': 'Clean spaces.',
       'hero.sub': 'We clean offices and buildings across Zagreb, daily or weekly. The visit and the quote are free, with no obligation.',
-      'hero.cue': 'Scroll down',
+      'hero.alt': 'Three people cleaning: one mops the floor, one wipes the wall panel, one wipes the glass',
+      'hero.note': 'The photo is illustrative.',
       factsLabel: 'About the company',
       'facts.1': 'Founded', 'facts.2': 'Cleaning Zagreb', 'facts.3': 'Liability insurance', 'facts.4': 'Approved products',
       'services.kicker': '01 · Services',
@@ -166,9 +152,10 @@
       'form.bad': 'The request didn’t go through. Please try again, or call 099 406 3752.',
       'form.wait': 'Your request was just sent. Please wait half a minute before sending another.',
       'form.subject': 'Website request',
+      'footer.legal': 'ALIMI d.o.o., Prilesje 41, 10000 Zagreb, Croatia. Registered with the Commercial Court in Zagreb, MBS 080237485. OIB (tax number) 24928594292. Share capital EUR 4,645.30, fully paid. Director: Ivan Franjević.',
       'footer.tag': 'Clean space. Better feeling.', 'footer.privacy': 'Privacy notice', 'footer.site': 'Site', 'footer.follow': 'Follow us', 'footer.top': 'Back to top',
       footerNav: 'Footer', barLabel: 'Quick contact', 'bar.call': 'Call', 'bar.quote': 'Quote',
-      'floor.label': 'Floor', 'floor.ground': 'Ground', 'floor.groundShort': 'G',
+
       'wa.quote': 'Hello, I’d like a quote for cleaning.', 'wa.job': 'Hello, I’m interested in a job at Alimi.'
     }
   };
@@ -186,294 +173,14 @@
     return s;
   };
 
-  /* ------------------------------------------------------------------ text splitting (hero bands) */
-  function rng(seed) { let s = seed >>> 0; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
-  function hash(str) { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; }
-
-  function splitBand(band) {
-    const fx = band.dataset.fx;
-    const host = fx === 'rise' ? $('.settle-h', band) : band;
-    const src = $('.sr-only', host);
-    const text = src.textContent.trim();
-    $$('.vis', host).forEach(n => n.remove());
-    band.classList.add('fx-' + fx);
-    const r = rng(hash(text));
-    // Each sentence sits on its own line.
-    const sentences = text.split(/(?<=[.!?])\s+/);
-    const lineOf = s => { const l = document.createElement('span'); l.className = 'line'; l.textContent = s; return l; };
-    if (fx === 'blur') {
-      const stack = document.createElement('span');
-      stack.className = 'vis stack'; stack.setAttribute('aria-hidden', 'true');
-      const soft = document.createElement('span'); soft.className = 'soft';
-      const sharp = document.createElement('span'); sharp.className = 'sharp';
-      sentences.forEach(s => { soft.append(lineOf(s)); sharp.append(lineOf(s)); });
-      stack.append(soft, sharp); src.after(stack); return;
-    }
-    const vis = document.createElement('span');
-    vis.className = 'vis'; vis.setAttribute('aria-hidden', 'true');
-    const wordCount = text.split(/\s+/).length;
-    const total = text.replace(/\s/g, '').length;
-    const spread = parseFloat(band.dataset.spread || '0.5');
-    let ci = 0, wi = 0;
-    sentences.forEach(sentence => {
-      const line = document.createElement('span'); line.className = 'line';
-      const words = sentence.split(/\s+/);
-      words.forEach((w, i) => {
-        const ws = document.createElement('span'); ws.className = 'w';
-        if (fx === 'snap') {
-          for (const ch of w) {
-            const c = document.createElement('span'); c.className = 'c'; c.textContent = ch;
-            c.style.setProperty('--th', (ci / total * spread + r() * 0.06).toFixed(3));
-            c.style.setProperty('--jx', ((r() < 0.5 ? -1 : 1) * (10 + r() * 26)).toFixed(1) + 'px');
-            ws.append(c); ci++;
-          }
-        } else {
-          ws.textContent = w;
-          ws.style.setProperty('--th', (wi / wordCount * (fx === 'rise' ? 0.42 : 0.5) + r() * 0.04).toFixed(3));
-        }
-        wi++;
-        line.append(ws);
-        if (i < words.length - 1) line.append(' ');
-      });
-      vis.append(line);
-    });
-    src.after(vis);
-  }
-
   /* ------------------------------------------------------------------ language */
   function applyLang() {
-    $$('.band').forEach(splitBand);
-    bandsReset();
     $$('a[href^="https://wa.me/"]').forEach(a => {
       const key = a.id === 'jobs-wa' ? 'wa.job' : 'wa.quote';
       a.href = 'https://wa.me/385994063752?text=' + encodeURIComponent(t(key));
     });
     if (glassDone) $('.hold-label').textContent = t('glass.done');
-    lastFloor = '';
-    updateFloor(shown, true);
   }
-
-  /* ------------------------------------------------------------------ hero: scroll-scrubbed climb */
-  // Who gets the composed still instead of the moving hero: phones held sideways (no room) and reduced motion.
-  const GATES = [
-    '(orientation: landscape) and (pointer: coarse) and (max-height: 560px)',
-    '(prefers-reduced-motion: reduce)'
-  ];
-  // Data saver or a very slow connection also gets the still; the class lets the stylesheet follow.
-  const conn = navigator.connection;
-  const lowData = !!(conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')));
-  const phone = matchMedia('(max-width: 720px)').matches;
-  const HERO = phone
-    ? { video: CONFIG.VIDEO_M_URL, bytes: CONFIG.VIDEO_M_BYTES, poster: CONFIG.POSTER_M_URL }
-    : { video: CONFIG.VIDEO_URL, bytes: CONFIG.VIDEO_BYTES, poster: CONFIG.POSTER_URL };
-  const hero = $('#top');
-  const stage = $('#stage');
-  const video = $('#hero-video');
-  const posterEl = $('#poster');
-  const floorLabel = $('#floor-label');
-  const floorNum = $('#floor-num');
-  const bands = $$('.band', stage).map(el => ({
-    el, a: +el.dataset.a, b: +el.dataset.b, ramp: el.dataset.ramp ? +el.dataset.ramp : 0.05, op: -1, k: -1
-  }));
-  const EDGE = 0.035;           // opacity ramp in progress units (about 16vh of scroll)
-
-  let heroTop = 0, heroRange = 1;
-  let target = 0, shown = 0, rafId = null, lastTick = 0;
-  let heroOnScreen = true, scrubOn = false, heroInit = false;
-  let loadK = 0, loadRampDone = false;
-  let seekBusy = false, pendingTime = null;
-  let lastFloor = '', lastFloorAt = 0, scrolledFlag = false;
-
-  function measureHero() {
-    const r = hero.getBoundingClientRect();
-    heroTop = r.top + scrollY;
-    heroRange = Math.max(1, hero.offsetHeight - innerHeight);
-  }
-  const heroProgress = () => clamp((scrollY - heroTop) / heroRange, 0, 1);
-
-  function bandsReset() { bands.forEach(B => { B.op = -1; B.k = -1; }); if (scrubOn) updateCaptions(shown); }
-
-  function updateCaptions(p) {
-    for (let i = 0; i < bands.length; i++) {
-      const B = bands[i];
-      const first = B.a === 0, last = B.b === 1;
-      let op = (first ? 1 : smoothstep(p, B.a, B.a + EDGE)) * (last ? 1 : 1 - smoothstep(p, B.b - EDGE, B.b));
-      let k = clamp((p - B.a) / B.ramp, 0, 1);
-      if (first) k = Math.max(k, loadK);
-      op = Math.round(op * 1000) / 1000;
-      k = Math.round(k * 125) / 125;
-      if (op !== B.op) {
-        B.el.style.opacity = op;
-        B.el.classList.toggle('live', op > 0.5);
-        B.op = op;
-      }
-      if (k !== B.k) { B.el.style.setProperty('--k', k); B.k = k; }
-    }
-  }
-
-  function updateFloor(p, force) {
-    const now = performance.now();
-    if (!force && now - lastFloorAt < 100) return;
-    lastFloorAt = now;
-    const floors = ['P', '1', '2', '3', '4'];
-    const idx = Math.min(floors.length - 1, Math.floor(p * floors.length * 0.999 + 0.0001));
-    const ground = idx === 0;
-    const label = ground ? t('floor.ground') : t('floor.label');
-    const num = ground ? t('floor.groundShort') : floors[idx];
-    const key = label + num;
-    if (key === lastFloor) return;
-    lastFloor = key;
-    floorLabel.textContent = label;
-    floorNum.textContent = num;
-  }
-
-  function requestSeek(time) {
-    if (!video.duration || !isFinite(video.duration)) return;
-    if (seekBusy) { pendingTime = time; return; }
-    seekBusy = true;
-    video.currentTime = time;
-  }
-  video.addEventListener('seeked', () => {
-    seekBusy = false;
-    if (pendingTime !== null) { const tm = pendingTime; pendingTime = null; requestSeek(tm); }
-  });
-  video.addEventListener('error', () => { seekBusy = false; pendingTime = null; failVideo(); });
-
-  function tick(now) {
-    const dt = Math.min(100, now - (lastTick || now));
-    lastTick = now;
-    const k = 0.14;
-    shown += (target - shown) * (1 - Math.pow(1 - k, dt / 16.667));
-    if (Math.abs(target - shown) < 0.0005) { shown = target; rafId = null; lastTick = 0; }
-    else rafId = requestAnimationFrame(tick);
-    if (video.duration) requestSeek(shown * (video.duration - 0.04));
-    updateCaptions(shown);
-    updateFloor(shown, rafId === null);
-  }
-
-  function onScroll() {
-    target = heroProgress();
-    const sc = target > 0.02;
-    if (sc !== scrolledFlag) { scrolledFlag = sc; stage.classList.toggle('scrolled', sc); }
-    if (rafId === null && heroOnScreen) rafId = requestAnimationFrame(tick);
-  }
-
-  function runLoadRamp() {
-    if (loadRampDone) return;
-    loadRampDone = true;
-    const t0 = performance.now() + 250;
-    const step = now => {
-      loadK = easeOut(clamp((now - t0) / 1500, 0, 1));
-      if (scrubOn) updateCaptions(shown);
-      if (loadK < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }
-
-  function initHeroOnce() {
-    if (heroInit) return;
-    heroInit = true;
-    posterEl.style.backgroundImage = "url('" + HERO.poster + "')";
-    let started = false;
-    const start = () => { if (started) return; started = true; loadHeroBlob().catch(failVideo); };
-    const img = new Image();
-    img.onload = start; img.onerror = start;
-    img.src = HERO.poster;
-    setTimeout(start, 4000);
-  }
-
-  async function loadHeroBlob() {
-    const ring = $('.ring-fill');
-    const ctrl = new AbortController();
-    let watchdog = setTimeout(() => ctrl.abort(), 20000);
-    const res = await fetch(HERO.video, { priority: 'low', signal: ctrl.signal });
-    if (!res.ok || !res.body) throw new Error('video ' + res.status);
-    const total = Number(res.headers.get('Content-Length')) || HERO.bytes;
-    const reader = res.body.getReader();
-    const chunks = [];
-    let got = 0, lastRing = 0;
-    for (;;) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      clearTimeout(watchdog);
-      watchdog = setTimeout(() => ctrl.abort(), 20000);
-      chunks.push(value);
-      got += value.length;
-      const frac = Math.min(1, got / total);
-      const now = performance.now();
-      if (now - lastRing > 100 || frac === 1) { lastRing = now; ring.style.setProperty('--ld', Math.round(126 * (1 - frac))); }
-    }
-    clearTimeout(watchdog);
-    ring.style.setProperty('--ld', 0);
-    video.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
-    video.preload = 'auto';
-    let shownReady = false;
-    const ready = () => {
-      if (shownReady || !video.duration) return;
-      shownReady = true;
-      requestSeek(heroProgress() * (video.duration - 0.04));
-      stage.classList.add('video-ready');
-    };
-    video.addEventListener('loadeddata', ready, { once: true });
-    video.load();
-    // iOS only decodes frames once playback has started: start muted and pause straight away.
-    const p = video.play();
-    if (p && p.then) p.then(() => { video.pause(); ready(); }).catch(() => { /* low power mode: the poster stays, captions still work */ });
-  }
-
-  function failVideo() {
-    if (stage.classList.contains('video-ready')) return;
-    stage.classList.add('video-failed');
-  }
-
-  function enableScrub() {
-    if (scrubOn) return;
-    scrubOn = true;
-    measureHero();
-    initHeroOnce();
-    stage.classList.add('armed');
-    addEventListener('scroll', onScroll, { passive: true });
-    bands.forEach(B => { B.op = -1; B.k = -1; });
-    unpinFinalStates();
-    shown = target = heroProgress();
-    updateCaptions(shown);
-    updateFloor(shown, true);
-    runLoadRamp();
-    onScroll();
-  }
-
-  function disableScrub() {
-    if (!scrubOn) return;
-    scrubOn = false;
-    removeEventListener('scroll', onScroll);
-    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; lastTick = 0; }
-    stage.classList.remove('armed');
-    bands.forEach(B => { B.el.style.removeProperty('opacity'); B.el.style.removeProperty('--k'); B.el.classList.remove('live'); B.op = -1; B.k = -1; });
-  }
-
-  function applyHeroMode() {
-    const gates = FORCE_MOTION ? GATES.slice(0, 1) : GATES;
-    root.classList.toggle('static-hero', lowData);
-    if (lowData || gates.some(q => matchMedia(q).matches)) disableScrub();
-    else enableScrub();
-  }
-  const MQLS = GATES.map(q => matchMedia(q));
-  MQLS.forEach(m => m.addEventListener('change', applyHeroMode));
-
-  new IntersectionObserver(([e]) => {
-    heroOnScreen = e.isIntersecting;
-    if (heroOnScreen && scrubOn) onScroll();
-  }).observe(hero);
-
-  addEventListener('resize', () => { if (scrubOn) { measureHero(); onScroll(); } }, { passive: true });
-  if ('ResizeObserver' in window) new ResizeObserver(() => { if (scrubOn) measureHero(); }).observe(document.body);
-
-  // Keyboard users tabbing into the settled call to action: bring the page to the settle so the link is visible.
-  stage.addEventListener('focusin', e => {
-    if (!scrubOn || !e.target.closest('.settle')) return;
-    const endY = heroTop + heroRange;
-    if (scrollY < endY - 4) scrollTo({ top: endY, behavior: 'instant' });
-  });
 
   /* ------------------------------------------------------------------ reveals, live sections, paused tabs */
   $$('.rv-group').forEach(g => $$('.rv', g).forEach((el, i) => el.style.setProperty('--i', i)));
@@ -667,7 +374,7 @@
   RM.addEventListener('change', e => {
     if (FORCE_MOTION) return;
     if (e.matches) pinToFinalStates();
-    else { unpinFinalStates(); applyHeroMode(); }
+    else { unpinFinalStates(); }
   });
 
   /* ------------------------------------------------------------------ forms (quote request, job application) */
@@ -822,6 +529,5 @@
 
   /* ------------------------------------------------------------------ boot */
   applyLang();
-  applyHeroMode();
   if (reduced()) pinToFinalStates();
 })();

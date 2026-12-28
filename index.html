@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d4hjjBtrkhBkE+S9HDfJDEldn1K0mddj3aJc6F8JPNg='; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://api.web3forms.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-d4hjjBtrkhBkE+S9HDfJDEldn1K0mddj3aJc6F8JPNg='; style-src 'self'; img-src 'self' data:; font-src 'self'; media-src 'none'; connect-src 'self' https://api.web3forms.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Alimi | Čišćenje poslovnih prostora i zgrada u Zagrebu</title>
 <meta name="description" content="Alimi d.o.o. svakodnevno i tjedno čisti urede, trgovine i zgrade u cijelom Zagrebu. Pranje stakla, generalna čišćenja i čišćenje nakon radova. Besplatan obilazak i ponuda bez obveze.">
@@ -29,15 +29,14 @@
 <meta property="og:image" content="https://www.alimi.hr/assets/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pogled uvis kroz stubište s plavim rubovima prema svijetlom krovnom prozoru">
+<meta property="og:image:alt" content="Troje ljudi čisti poslovni prostor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Alimi | Čisti prostori.">
 <meta name="twitter:description" content="Čišćenje poslovnih prostora i zgrada u Zagrebu. Svakodnevno i tjedno. Obilazak i ponuda su besplatni.">
 <meta name="twitter:image" content="https://www.alimi.hr/assets/img/og-image.jpg">
 <link rel="preload" href="assets/fonts/newsreader-normal-400-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-normal-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/stubiste-poster-m.jpg" as="image" media="(max-width: 720px)">
-<link rel="stylesheet" href="assets/css/site.css?v=37cc7183a5">
+<link rel="stylesheet" href="assets/css/site.css?v=07abc14f5b">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var q=location.search;if(/[?&]motion=on\b/.test(q))sessionStorage.setItem('alimi-motion','on');if(/[?&]motion=off\b/.test(q))sessionStorage.removeItem('alimi-motion');if(sessionStorage.getItem('alimi-motion')==='on')d.classList.add('motion-preview')}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -290,44 +289,21 @@
 
 <main id="main" tabindex="-1">
 
-  <!-- HERO: scroll-scrubbed climb up a real stairwell photo (desktop) / composed still (phones, reduced motion) -->
+  <!-- HERO: headline beside one sharp photo of cleaners at work -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="stage" id="stage">
-      <div class="poster" id="poster" aria-hidden="true"></div>
-      <div class="static-bg" aria-hidden="true"></div>
-      <video id="hero-video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
-      <div class="scrim" aria-hidden="true"></div>
-
-      <p class="band b1" data-a="0" data-b="0.22" data-fx="blur">
-        <span class="sr-only" data-i18n="hero.b1">Jutro. Zgrada je još prazna.</span>
-      </p>
-      <p class="band b2" data-a="0.26" data-b="0.50" data-fx="drift">
-        <span class="sr-only" data-i18n="hero.b2">Stolovi, staklo, kuhinja, sanitarije.</span>
-      </p>
-      <p class="band b3" data-a="0.54" data-b="0.78" data-fx="snap" data-spread="0.5">
-        <span class="sr-only" data-i18n="hero.b3">Sve po dogovoru. U dogovoreno vrijeme.</span>
-      </p>
-
-      <div class="band settle" data-a="0.83" data-b="1" data-fx="rise">
-        <p class="kicker mono" data-i18n="hero.kicker">Zagreb · tvrtka od 1995.</p>
-        <h1 id="hero-title" class="settle-h">
-          <span class="sr-only" data-i18n="hero.h1">Čisti prostori.</span>
-        </h1>
-        <p class="settle-sub" data-i18n="hero.sub">Svakodnevno i tjedno čistimo poslovne prostore i zgrade u cijelom Zagrebu. Obilazak i ponuda su besplatni i bez obveze.</p>
-        <div class="settle-cta">
-          <a class="btn btn-accent" href="#ponuda" data-i18n="cta.quote">Zatražite ponudu</a>
-          <a class="btn btn-ghost" href="tel:+385994063752"><span data-i18n="cta.callPrefix">Nazovite</span>&nbsp;099 406 3752</a>
-        </div>
-      </div>
-
-      <div class="floor chip mono" aria-hidden="true"><span class="floor-label" id="floor-label">Prizemlje</span> <span class="floor-num" id="floor-num">P</span></div>
-
-      <div class="loader" id="loader" aria-hidden="true">
-        <svg class="ring" viewBox="0 0 48 48"><circle class="ring-track" cx="24" cy="24" r="20"/><circle class="ring-fill" cx="24" cy="24" r="20" pathLength="126" stroke-dasharray="126"/></svg>
-        <span class="cue mono" data-i18n="hero.cue">Listajte dalje</span>
-        <svg class="chev" viewBox="0 0 24 24" width="18" height="18"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="hero-text">
+      <p class="kicker mono" data-i18n="hero.kicker">Zagreb · tvrtka od 1995.</p>
+      <h1 id="hero-title" class="hero-h" data-i18n="hero.h1">Čisti prostori.</h1>
+      <p class="hero-sub" data-i18n="hero.sub">Svakodnevno i tjedno čistimo poslovne prostore i zgrade u cijelom Zagrebu. Obilazak i ponuda su besplatni i bez obveze.</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#ponuda" data-i18n="cta.quote">Zatražite ponudu</a>
+        <a class="btn btn-ghost" href="tel:+385994063752"><span data-i18n="cta.callPrefix">Nazovite</span>&nbsp;099 406 3752</a>
       </div>
     </div>
+    <figure class="hero-photo">
+      <img src="assets/img/hero-ekipa-900.webp" srcset="assets/img/hero-ekipa-900.webp 900w, assets/img/hero-ekipa-1400.webp 1400w, assets/img/hero-ekipa-2200.webp 2200w" sizes="(max-width: 900px) 100vw, 60vw" width="2200" height="1466" fetchpriority="high" decoding="async" alt="Troje ljudi čisti: jedna osoba briše pod, druga zidnu oblogu, treća staklo" data-i18n-attr="alt:hero.alt">
+      <figcaption data-i18n="hero.note">Fotografija je ilustrativna.</figcaption>
+    </figure>
   </section>
 
   <!-- FACTS -->
@@ -788,6 +764,7 @@
       <a href="#top" data-i18n="footer.top">Na vrh</a>
     </span>
   </div>
+  <p class="wrap footer-legal" data-i18n="footer.legal">ALIMI d.o.o., Prilesje 41, 10000 Zagreb. Upisano kod Trgovačkog suda u Zagrebu, MBS 080237485. OIB 24928594292. Temeljni kapital 4.645,30 EUR, uplaćen u cijelosti. Direktor: Ivan Franjević.</p>
 </footer>
 
 <nav class="actionbar" aria-label="Brzi kontakt" data-i18n-attr="aria-label:barLabel">
@@ -796,6 +773,6 @@
   <a href="#ponuda" class="ab-accent"><span data-i18n="bar.quote">Ponuda</span></a>
 </nav>
 
-<script src="assets/js/site.js?v=11a759ec30" defer></script>
+<script src="assets/js/site.js?v=34270ce93f" defer></script>
 </body>
 </html>
