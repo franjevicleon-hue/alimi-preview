@@ -70,7 +70,7 @@
       'hero.b1': 'Morning. The building is still empty.',
       'hero.b2': 'Desks, glass, kitchen, restrooms.',
       'hero.b3': 'Everything as agreed. At the agreed time.',
-      'hero.kicker': 'Zagreb · company since 1998',
+      'hero.kicker': 'Zagreb · company since 1995',
       'hero.h1': 'Clean spaces.',
       'hero.sub': 'We clean offices and buildings across Zagreb, daily or weekly. The visit and the quote are free, with no obligation.',
       'hero.cue': 'Scroll down',
