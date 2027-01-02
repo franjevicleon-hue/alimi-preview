@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://www.alimi.hr/assets/img/og-image.jpg">
 <link rel="preload" href="assets/fonts/newsreader-normal-400-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-normal-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=37e364c2a4">
+<link rel="stylesheet" href="assets/css/site.css?v=ecf13a27f8">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var q=location.search;if(/[?&]motion=on\b/.test(q))sessionStorage.setItem('alimi-motion','on');if(/[?&]motion=off\b/.test(q))sessionStorage.removeItem('alimi-motion');if(sessionStorage.getItem('alimi-motion')==='on')d.classList.add('motion-preview')}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -246,6 +246,22 @@
       "@type": "Answer",
       "text": "Ne. Čistimo samo u Zagrebu."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Mogu li poslati slike prostora?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Možete, na WhatsApp 099 406 3752. Slike pomognu da se bolje pripremimo, a prostor svejedno dođemo pogledati prije ponude."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Koliko često treba čistiti?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ovisi o tome koliko ljudi prolazi kroz prostor i čemu služi. Na obilasku ga pogledamo i predložimo raspored, od svakodnevnog do povremenog čišćenja."
+     }
     }
    ]
   }
@@ -333,6 +349,30 @@
         <li>Global Hotel Plus d.o.o.</li>
         <li>Gradsko stambeno komunalno gospodarstvo d.o.o.</li>
         <li>Lind-grad d.o.o.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PATHS: the three kinds of client, each with its own page -->
+  <section class="paths" id="za-koga" aria-labelledby="za-koga-h">
+    <div class="wrap rv-group">
+      <h2 id="za-koga-h" class="h2 rv" data-i18n="paths.h">Što od ovoga zvuči kao vi?</h2>
+      <ul class="paths-list">
+        <li class="rv"><a class="path" href="ciscenje-ureda-zagreb.html">
+          <h3 class="h3" data-i18n="path.1.h">Vodim ured, trgovinu ili ordinaciju</h3>
+          <p data-i18n="path.1.p">Zaposlenici i gosti ne bi trebali razmišljati o čistoći. Redovito čišćenje po popisu, u dogovorene dane.</p>
+          <span class="path-more"><span data-i18n="path.more">Kako to radimo</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a></li>
+        <li class="rv"><a class="path" href="ciscenje-stubista-zagreb.html">
+          <h3 class="h3" data-i18n="path.2.h">Brinem o stambenoj zgradi</h3>
+          <p data-i18n="path.2.p">Stubište, lift i ulaz vidi svaki stanar, svaki dan. Ponudu dobijete napisanu, da je možete pokazati suvlasnicima.</p>
+          <span class="path-more"><span data-i18n="path.more">Kako to radimo</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a></li>
+        <li class="rv"><a class="path" href="ciscenje-nakon-radova-zagreb.html">
+          <h3 class="h3" data-i18n="path.3.h">Završavam radove ili preuređenje</h3>
+          <p data-i18n="path.3.p">Kad majstori odu, ostanu prašina i tragovi. Završno čišćenje, da prostor bude spreman za useljenje.</p>
+          <span class="path-more"><span data-i18n="path.more">Kako to radimo</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a></li>
       </ul>
     </div>
   </section>
@@ -432,6 +472,10 @@
           <li><span class="ln mono">06</span><span class="lt" data-i18n="l.b6">Usisavanje tepiha</span><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><path pathLength="1" d="M5 15l6 6L23 7"/></svg></li>
           <li><span class="ln mono">07</span><span class="lt" data-i18n="l.b7">Pražnjenje koševa s letcima i reklamama</span><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><path pathLength="1" d="M5 15l6 6L23 7"/></svg></li>
         </ol>
+        <div class="pick" id="pick" hidden>
+          <p data-i18n="pick.help">Dodirnite što vam ne treba, a ostatak pošaljite uz upit.</p>
+          <button class="btn btn-accent" type="button" id="pick-add"><span data-i18n="pick.cta">Dodaj popis u upit</span> <span class="pick-n" id="pick-n"></span></button>
+        </div>
         <p class="ledger-foot mono" data-i18n="ledger.foot">Popis prilagođavamo vašem prostoru.</p>
       </div>
     </div>
@@ -657,6 +701,8 @@
         <details class="qa"><summary><span data-i18n="faq.q8">Čistite li stanove i kuće?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p data-i18n="faq.a8">Ne. Čistimo poslovne prostore te stubišta i zajedničke prostore zgrada.</p></div></details>
         <details class="qa"><summary><span data-i18n="faq.q9">Što trebam poslati za ponudu?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p data-i18n="faq.a9">Vrstu prostora, adresu ili kvart, približnu površinu i koliko često želite čišćenje. Ako nešto ne znate, samo nas nazovite: dođemo i pogledamo prostor.</p></div></details>
         <details class="qa"><summary><span data-i18n="faq.q10">Radite li izvan Zagreba?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p data-i18n="faq.a10">Ne. Čistimo samo u Zagrebu.</p></div></details>
+        <details class="qa"><summary><span data-i18n="faq.q11">Mogu li poslati slike prostora?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p data-i18n="faq.a11">Možete, na WhatsApp 099 406 3752. Slike pomognu da se bolje pripremimo, a prostor svejedno dođemo pogledati prije ponude.</p></div></details>
+        <details class="qa"><summary><span data-i18n="faq.q12">Koliko često treba čistiti?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p data-i18n="faq.a12">Ovisi o tome koliko ljudi prolazi kroz prostor i čemu služi. Na obilasku ga pogledamo i predložimo raspored, od svakodnevnog do povremenog čišćenja.</p></div></details>
       </div>
     </div>
   </section>
@@ -672,7 +718,7 @@
         <ul class="contact-list rv">
           <li><span class="mono" data-i18n="contact.mobile">Mobitel i WhatsApp</span><a href="tel:+385994063752">099 406 3752</a></li>
           <li><span class="mono" data-i18n="contact.email">E-mail</span><a href="mailto:servis@alimi.hr">servis@alimi.hr</a></li>
-          <li><span class="mono" data-i18n="contact.address">Adresa</span><span>Prilesje 41, 10000 Zagreb</span></li>
+          <li><span class="mono" data-i18n="contact.address">Adresa</span><span>Prilesje 41, 10000 Zagreb</span><span class="contact-links"><a href="https://www.google.com/maps/search/?api=1&query=Prilesje%2041%2C%2010000%20Zagreb" target="_blank" rel="noopener" data-i18n="contact.map">Otvori na karti</a><a href="alimi.vcf" download data-i18n="contact.vcf">Spremi kontakt u imenik</a></span></li>
         </ul>
         <a class="btn btn-ghost rv" href="https://wa.me/385994063752?text=Pozdrav%2C%20zanima%20me%20ponuda%20za%20%C4%8Di%C5%A1%C4%87enje." target="_blank" rel="noopener" id="quote-wa"><span data-i18n="quote.wa">Pišite nam na WhatsApp</span></a>
       </aside>
@@ -739,6 +785,20 @@
           </div>
         </div>
         <div class="field">
+          <label for="f-start" data-i18n="form.start">Kada biste počeli?</label>
+          <select id="f-start" name="start">
+            <option value="" data-i18n="form.start0">Ne znam još</option>
+            <option value="asap" data-i18n="form.start1">Što prije</option>
+            <option value="month" data-i18n="form.start2">U idućih mjesec dana</option>
+            <option value="later" data-i18n="form.start3">Kasnije</option>
+          </select>
+        </div>
+        <div class="picked" id="picked" hidden>
+          <p class="picked-h" data-i18n="pick.in">Uz upit šaljete i popis poslova:</p>
+          <p class="picked-l" id="picked-l"></p>
+          <button class="linkish" type="button" id="picked-drop" data-i18n="pick.drop">Ukloni popis</button>
+        </div>
+        <div class="field">
           <label for="f-msg" data-i18n="form.msg">Poruka</label>
           <textarea id="f-msg" name="message" rows="4" maxlength="2000" data-i18n-attr="placeholder:form.msgPh" placeholder="Npr. čišćenje tri puta tjedno nakon 17 h, dva kata i kuhinja."></textarea>
         </div>
@@ -749,6 +809,10 @@
           <p class="f-err" id="f-consent-err" data-msg="form.errConsent"></p>
         </div>
         <button class="btn btn-accent btn-lg f-submit" type="submit"><span class="btn-label" data-i18n="form.send">Pošalji upit</span><span class="spinner" aria-hidden="true"></span></button>
+        <div class="f-alt">
+          <button class="btn btn-ghost" type="button" id="form-wa" data-i18n="form.wa">Pošalji na WhatsApp</button>
+          <p data-i18n="form.waHelp">Na WhatsApp možete poslati i nekoliko slika prostora. Otvorit će se poruka s onim što ste upisali.</p>
+        </div>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -772,6 +836,9 @@
       <a href="#proces" data-i18n="nav.process">Kako radimo</a>
       <a href="#posao" data-i18n="nav.jobs">Posao</a>
       <a href="#pitanja" data-i18n="nav.faq">Pitanja</a>
+      <a href="ciscenje-ureda-zagreb.html">Čišćenje ureda</a>
+      <a href="ciscenje-stubista-zagreb.html">Čišćenje stubišta</a>
+      <a href="ciscenje-nakon-radova-zagreb.html">Čišćenje nakon radova</a>
     </nav>
     <div class="footer-col">
       <p class="mono footer-h" data-i18n="footer.follow">Pratite nas</p>
@@ -780,7 +847,7 @@
     </div>
   </div>
   <div class="wrap footer-base mono">
-    <span>© 2026 Alimi d.o.o.</span>
+    <span>© 2027 Alimi d.o.o.</span>
     <span class="footer-base-links">
       <a href="privatnost.html" data-i18n="footer.privacy">Politika privatnosti</a>
       <a href="#top" data-i18n="footer.top">Na vrh</a>
@@ -795,6 +862,6 @@
   <a href="#ponuda" class="ab-accent"><span data-i18n="bar.quote">Ponuda</span></a>
 </nav>
 
-<script src="assets/js/site.js?v=6fce6d8902" defer></script>
+<script src="assets/js/site.js?v=24d1698c10" defer></script>
 </body>
 </html>
