@@ -1,7 +1,7 @@
 /* Owner's questions, used only on the preview. Answers stay in this browser until the owner sends them. */
 (() => {
   'use strict';
-  const KEY = 'alimi-pitanja';
+  const KEY = 'alimi-pitanja-2';
   const form = document.getElementById('ask');
   const status = document.getElementById('ask-status');
   const store = {
