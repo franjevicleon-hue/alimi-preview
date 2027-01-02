@@ -41,6 +41,7 @@
       'jf.errTime': 'Odaberite radno vrijeme.',
       'jf.errExp': 'Odaberite koliko iskustva imate.',
       'form.subject': 'Upit s weba',
+      'wa.tasks': 'Popis poslova',
       'wa.quote': 'Pozdrav, zanima me ponuda za čišćenje.',
       'wa.job': 'Pozdrav, zanima me posao u Alimiju.'
     },
@@ -124,6 +125,33 @@
       'jf.ok': 'Thank you for applying. We’ll get back to you.', 'jf.errEmail': 'Check the email address or leave the field empty.',
       'jf.errTime': 'Please choose your hours.', 'jf.errExp': 'Please choose your experience.',
       'clients.h': 'Some of our clients',
+      "paths.h": "Which of these sounds like you?",
+      "path.1.h": "I run an office, shop or practice",
+      "path.1.p": "Staff and guests shouldn’t have to think about cleaning. Regular cleaning from a list, on the agreed days.",
+      "path.2.h": "I look after a residential building",
+      "path.2.p": "Every resident sees the stairs, lift and entrance every day. You get the quote in writing, so you can show it to the co-owners.",
+      "path.3.h": "I’m finishing building work",
+      "path.3.p": "When the builders leave, the dust stays. A final clean, so the space is ready to move in.",
+      "path.more": "Request a quote",
+      "wa.tasks": "Task list",
+      "pick.help": "Tap what you don’t need, then send the rest with your request.",
+      "pick.cta": "Add the list to my request",
+      "pick.in": "Your request includes this task list:",
+      "pick.drop": "Remove the list",
+      "form.start": "When would you start?",
+      "form.start0": "Not sure yet",
+      "form.start1": "As soon as possible",
+      "form.start2": "Within a month",
+      "form.start3": "Later",
+      "form.wa": "Send on WhatsApp",
+      "form.waHelp": "On WhatsApp you can also send a few photos of the space. A message opens with what you entered.",
+      "contact.map": "Open in maps",
+      "contact.vcf": "Save to contacts",
+      "faq.q11": "Can I send photos of the space?",
+      "faq.a11": "Yes, on WhatsApp at +385 99 406 3752. Photos help us prepare, and we still come to see the space before quoting.",
+      "faq.q12": "How often should a space be cleaned?",
+      "faq.a12": "It depends on how many people pass through and what the space is for. At the visit we look at it and suggest a schedule, from daily to occasional cleaning.",
+      "footer.svc": "Services",
       'faq.q10': 'Do you work outside Zagreb?', 'faq.a10': 'No. We clean only in Zagreb.',
       'faq.kicker': '05 · Questions', 'faq.h': 'What people ask us most.',
       'faq.q1': 'How is the price set?',
@@ -309,6 +337,49 @@
     });
   });
 
+  /* ------------------------------------------------------------------ task list: visitors drop what they don't need and send the rest */
+  // Without JavaScript the list stays a plain list; the buttons exist only here.
+  const pickCount = $('#pick-n');
+  let tasks = []; // what currently travels with the quote request
+  const activePanel = () => $('.ledger-list:not([hidden])');
+  const chosen = () => $$('li:not(.off) .lt', activePanel()).map(el => el.textContent.trim());
+  const countPicks = () => {
+    const n = chosen().length;
+    pickCount.textContent = '(' + n + ')';
+    $('#pick-add').disabled = n === 0;
+  };
+  $$('.ledger-list li').forEach(li => {
+    const label = $('.lt', li);
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'lt-btn';
+    b.setAttribute('aria-pressed', 'true');
+    label.replaceWith(b);
+    b.append(label);
+    b.addEventListener('click', () => {
+      const off = li.classList.toggle('off');
+      b.setAttribute('aria-pressed', String(!off));
+      if (!off) li.classList.add('done');
+      countPicks();
+    });
+  });
+  tabs.forEach(tb => tb.addEventListener('click', countPicks));
+  $('.tabs').addEventListener('keyup', countPicks);
+  function setTasks(list) {
+    tasks = list;
+    $('#picked').hidden = !list.length;
+    $('#picked-l').textContent = list.join(', ');
+  }
+  $('#pick-add').addEventListener('click', () => {
+    setTasks(chosen());
+    $('#f-service').value = activePanel().id === 'panel-building' ? 'building' : 'office';
+    $('#ponuda').scrollIntoView();
+    setTimeout(() => $('#f-name').focus({ preventScroll: true }), reduced() ? 0 : 700);
+  });
+  $('#picked-drop').addEventListener('click', () => { setTasks([]); $('#f-msg').focus(); });
+  $('#pick').hidden = false;
+  countPicks();
+
   /* ------------------------------------------------------------------ the glass moment: press and hold to clear */
   const glass = $('#glass');
   const holdBtn = $('#hold');
@@ -381,7 +452,7 @@
 
   /* ------------------------------------------------------------------ forms (quote request, job application) */
   // One handler for both forms: checks the fields, cleans the values, sends through Web3Forms.
-  function wireForm({ el: f, fields, okKey, sendKey, compose }) {
+  function wireForm({ el: f, fields, okKey, sendKey, compose, onSent }) {
     let lastSentAt = 0;
     const summary = $('.err-summary', f);
     const list = $('ul', summary);
@@ -469,6 +540,7 @@
         if (!res.ok || json.success !== true) throw new Error('send failed');
         setStatus('ok', t(okKey));
         f.reset();
+        if (onSent) onSent();
       } catch (err) {
         lastSentAt = 0;
         setStatus('bad', t('form.bad'));
@@ -486,7 +558,7 @@
   const picked = sel => sel.selectedOptions[0].textContent;
 
   wireForm({
-    el: $('#quote-form'), okKey: 'form.ok', sendKey: 'form.send',
+    el: $('#quote-form'), okKey: 'form.ok', sendKey: 'form.send', onSent: () => setTasks([]),
     fields: {
       name:    { el: $('#f-name'),    ok: isName },
       phone:   { el: $('#f-phone'),   ok: isPhone },
@@ -496,11 +568,32 @@
     compose: d => {
       const service = picked($('#f-service'));
       const frequency = picked($('#f-freq'));
+      const start = picked($('#f-start'));
       return {
         subject: t('form.subject') + ': ' + service + ' | ' + d.name,
-        body: { name: d.name, email: d.email, phone: d.phone, organization: d.organization, service, area: d.area ? d.area.replace(/\s*m[²2]$/i, '') + ' m²' : '', frequency, address: d.address, message: d.message }
+        body: { name: d.name, email: d.email, phone: d.phone, organization: d.organization, service, area: d.area ? d.area.replace(/\s*m[²2]$/i, '') + ' m²' : '', frequency, start, tasks: tasks.join(', '), address: d.address, message: d.message }
       };
     }
+  });
+
+  // WhatsApp instead of the form: opens a message with whatever is filled in so far. Nothing is sent until the visitor presses send there.
+  $('#form-wa').addEventListener('click', () => {
+    const val = id => $(id).value.trim();
+    const row = (key, v) => v ? t(key).replace('?', '') + ': ' + v : '';
+    const area = val('#f-area').replace(/\s*m[²2]$/i, '');
+    const lines = [
+      t('wa.quote'),
+      row('form.name', val('#f-name')),
+      row('form.org', val('#f-org')),
+      row('form.service', picked($('#f-service'))),
+      row('form.address', val('#f-address')),
+      row('form.area', area),
+      $('#f-freq').value && row('form.freq', picked($('#f-freq'))),
+      $('#f-start').value && row('form.start', picked($('#f-start'))),
+      tasks.length ? t('wa.tasks') + ': ' + tasks.join(', ') : '',
+      val('#f-msg')
+    ].filter(Boolean);
+    window.open('https://wa.me/385994063752?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
   });
 
   // Job applications arrive with Croatian labels in both languages, because the office reads them.
@@ -528,6 +621,10 @@
     $('#f-service').value = a.dataset.service;
     setTimeout(() => $('#f-name').focus({ preventScroll: true }), reduced() ? 0 : 700);
   }));
+
+  // Service pages link here with ?usluga=office|building|construction.
+  const wanted = new URLSearchParams(location.search).get('usluga');
+  if (wanted && $$('#f-service option').some(o => o.value === wanted)) $('#f-service').value = wanted;
 
   /* ------------------------------------------------------------------ boot */
   applyLang();

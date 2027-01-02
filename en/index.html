@@ -36,7 +36,7 @@
 <meta name="twitter:image" content="https://www.alimi.hr/assets/img/og-image.jpg">
 <link rel="preload" href="../assets/fonts/newsreader-normal-400-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/hanken-grotesk-normal-400-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=37e364c2a4">
+<link rel="stylesheet" href="../assets/css/site.css?v=ecf13a27f8">
 <script>(function(){var d=document.documentElement;d.classList.add('js');try{var q=location.search;if(/[?&]motion=on\b/.test(q))sessionStorage.setItem('alimi-motion','on');if(/[?&]motion=off\b/.test(q))sessionStorage.removeItem('alimi-motion');if(sessionStorage.getItem('alimi-motion')==='on')d.classList.add('motion-preview')}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -246,6 +246,22 @@
       "@type": "Answer",
       "text": "No. We clean only in Zagreb."
      }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I send photos of the space?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes, on WhatsApp at +385 99 406 3752. Photos help us prepare, and we still come to see the space before quoting."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How often should a space be cleaned?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on how many people pass through and what the space is for. At the visit we look at it and suggest a schedule, from daily to occasional cleaning."
+     }
     }
    ]
   }
@@ -333,6 +349,30 @@
         <li>Global Hotel Plus d.o.o.</li>
         <li>Gradsko stambeno komunalno gospodarstvo d.o.o.</li>
         <li>Lind-grad d.o.o.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PATHS: the three kinds of client, each with its own page -->
+  <section class="paths" id="za-koga" aria-labelledby="za-koga-h">
+    <div class="wrap rv-group">
+      <h2 id="za-koga-h" class="h2 rv" data-i18n="paths.h">Which of these sounds like you?</h2>
+      <ul class="paths-list">
+        <li class="rv"><a class="path" href="#ponuda" data-service="office">
+          <h3 class="h3" data-i18n="path.1.h">I run an office, shop or practice</h3>
+          <p data-i18n="path.1.p">Staff and guests shouldn’t have to think about cleaning. Regular cleaning from a list, on the agreed days.</p>
+          <span class="path-more"><span data-i18n="path.more">Request a quote</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a></li>
+        <li class="rv"><a class="path" href="#ponuda" data-service="building">
+          <h3 class="h3" data-i18n="path.2.h">I look after a residential building</h3>
+          <p data-i18n="path.2.p">Every resident sees the stairs, lift and entrance every day. You get the quote in writing, so you can show it to the co-owners.</p>
+          <span class="path-more"><span data-i18n="path.more">Request a quote</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a></li>
+        <li class="rv"><a class="path" href="#ponuda" data-service="construction">
+          <h3 class="h3" data-i18n="path.3.h">I’m finishing building work</h3>
+          <p data-i18n="path.3.p">When the builders leave, the dust stays. A final clean, so the space is ready to move in.</p>
+          <span class="path-more"><span data-i18n="path.more">Request a quote</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a></li>
       </ul>
     </div>
   </section>
@@ -432,6 +472,10 @@
           <li><span class="ln mono">06</span><span class="lt" data-i18n="l.b6">Vacuuming carpets</span><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><path pathLength="1" d="M5 15l6 6L23 7"/></svg></li>
           <li><span class="ln mono">07</span><span class="lt" data-i18n="l.b7">Emptying bins of flyers and ads</span><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><path pathLength="1" d="M5 15l6 6L23 7"/></svg></li>
         </ol>
+        <div class="pick" id="pick" hidden>
+          <p data-i18n="pick.help">Tap what you don’t need, then send the rest with your request.</p>
+          <button class="btn btn-accent" type="button" id="pick-add"><span data-i18n="pick.cta">Add the list to my request</span> <span class="pick-n" id="pick-n"></span></button>
+        </div>
         <p class="ledger-foot mono" data-i18n="ledger.foot">We adapt the list to your space.</p>
       </div>
     </div>
@@ -657,6 +701,8 @@
         <details class="qa"><summary><span data-i18n="faq.q8">Do you clean homes?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p data-i18n="faq.a8">No. We clean business premises, and the stairwells and shared areas of buildings.</p></div></details>
         <details class="qa"><summary><span data-i18n="faq.q9">What should I send to get a quote?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p data-i18n="faq.a9">The type of space, the address or neighbourhood, the approximate size and how often you want cleaning. If you’re not sure about something, just call: we’ll come and see the space.</p></div></details>
         <details class="qa"><summary><span data-i18n="faq.q10">Do you work outside Zagreb?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p data-i18n="faq.a10">No. We clean only in Zagreb.</p></div></details>
+        <details class="qa"><summary><span data-i18n="faq.q11">Can I send photos of the space?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p data-i18n="faq.a11">Yes, on WhatsApp at +385 99 406 3752. Photos help us prepare, and we still come to see the space before quoting.</p></div></details>
+        <details class="qa"><summary><span data-i18n="faq.q12">How often should a space be cleaned?</span><i aria-hidden="true"></i></summary><div class="qa-a"><p data-i18n="faq.a12">It depends on how many people pass through and what the space is for. At the visit we look at it and suggest a schedule, from daily to occasional cleaning.</p></div></details>
       </div>
     </div>
   </section>
@@ -672,7 +718,7 @@
         <ul class="contact-list rv">
           <li><span class="mono" data-i18n="contact.mobile">Mobile and WhatsApp</span><a href="tel:+385994063752">099 406 3752</a></li>
           <li><span class="mono" data-i18n="contact.email">Email</span><a href="mailto:servis@alimi.hr">servis@alimi.hr</a></li>
-          <li><span class="mono" data-i18n="contact.address">Address</span><span>Prilesje 41, 10000 Zagreb</span></li>
+          <li><span class="mono" data-i18n="contact.address">Address</span><span>Prilesje 41, 10000 Zagreb</span><span class="contact-links"><a href="https://www.google.com/maps/search/?api=1&query=Prilesje%2041%2C%2010000%20Zagreb" target="_blank" rel="noopener" data-i18n="contact.map">Open in maps</a><a href="../alimi.vcf" download data-i18n="contact.vcf">Save to contacts</a></span></li>
         </ul>
         <a class="btn btn-ghost rv" href="https://wa.me/385994063752?text=Hello%2C%20I%E2%80%99d%20like%20a%20quote%20for%20cleaning." target="_blank" rel="noopener" id="quote-wa"><span data-i18n="quote.wa">Message us on WhatsApp</span></a>
       </aside>
@@ -739,6 +785,20 @@
           </div>
         </div>
         <div class="field">
+          <label for="f-start" data-i18n="form.start">When would you start?</label>
+          <select id="f-start" name="start">
+            <option value="" data-i18n="form.start0">Not sure yet</option>
+            <option value="asap" data-i18n="form.start1">As soon as possible</option>
+            <option value="month" data-i18n="form.start2">Within a month</option>
+            <option value="later" data-i18n="form.start3">Later</option>
+          </select>
+        </div>
+        <div class="picked" id="picked" hidden>
+          <p class="picked-h" data-i18n="pick.in">Your request includes this task list:</p>
+          <p class="picked-l" id="picked-l"></p>
+          <button class="linkish" type="button" id="picked-drop" data-i18n="pick.drop">Remove the list</button>
+        </div>
+        <div class="field">
           <label for="f-msg" data-i18n="form.msg">Message</label>
           <textarea id="f-msg" name="message" rows="4" maxlength="2000" data-i18n-attr="placeholder:form.msgPh" placeholder="E.g. three times a week after 5 pm, two floors and a kitchen."></textarea>
         </div>
@@ -749,6 +809,10 @@
           <p class="f-err" id="f-consent-err" data-msg="form.errConsent"></p>
         </div>
         <button class="btn btn-accent btn-lg f-submit" type="submit"><span class="btn-label" data-i18n="form.send">Send request</span><span class="spinner" aria-hidden="true"></span></button>
+        <div class="f-alt">
+          <button class="btn btn-ghost" type="button" id="form-wa" data-i18n="form.wa">Send on WhatsApp</button>
+          <p data-i18n="form.waHelp">On WhatsApp you can also send a few photos of the space. A message opens with what you entered.</p>
+        </div>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -780,7 +844,7 @@
     </div>
   </div>
   <div class="wrap footer-base mono">
-    <span>© 2026 Alimi d.o.o.</span>
+    <span>© 2027 Alimi d.o.o.</span>
     <span class="footer-base-links">
       <a href="privacy.html" data-i18n="footer.privacy">Privacy notice</a>
       <a href="#top" data-i18n="footer.top">Back to top</a>
@@ -795,6 +859,6 @@
   <a href="#ponuda" class="ab-accent"><span data-i18n="bar.quote">Quote</span></a>
 </nav>
 
-<script src="../assets/js/site.js?v=6fce6d8902" defer></script>
+<script src="../assets/js/site.js?v=24d1698c10" defer></script>
 </body>
 </html>
